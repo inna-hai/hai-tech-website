@@ -94,20 +94,29 @@ a{color:inherit}
   font-weight:700;font-size:.85rem;z-index:2;
 }
 .rl-course{position:relative}
-.rl-course-icon{height:100px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;color:#fff}
-.c1 .rl-course-icon{background:linear-gradient(135deg,#ff6f00,#ffa000)}
-.c2 .rl-course-icon{background:linear-gradient(135deg,#1565c0,#42a5f5)}
-.c3 .rl-course-icon{background:linear-gradient(135deg,#2e7d32,#66bb6a)}
-.c4 .rl-course-icon{background:linear-gradient(135deg,#6a1b9a,#ab47bc)}
-.c5 .rl-course-icon{background:linear-gradient(135deg,#c62828,#ef5350)}
-.c6 .rl-course-icon{background:linear-gradient(135deg,#00695c,#26a69a)}
-.c7 .rl-course-icon{background:linear-gradient(135deg,#4527a0,#7e57c2)}
-.c8 .rl-course-icon{background:linear-gradient(135deg,#283593,#5c6bc0)}
-.c9 .rl-course-icon{background:linear-gradient(135deg,#bf360c,#ff7043)}
+.rl-course-img{height:140px;overflow:hidden;position:relative}
+.rl-course-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.rl-course:hover .rl-course-img img{transform:scale(1.05)}
 .rl-course-body{padding:16px}
 .rl-course-body h3{margin:0 0 4px;font-size:1.05rem;font-weight:800;color:var(--rl-blue2)}
 .rl-course-body .grades{color:var(--rl-cyan);font-size:.82rem;font-weight:700}
 .rl-course-body p{margin:8px 0 0;color:var(--rl-muted);font-size:.88rem;line-height:1.5}
+.rl-course-actions{display:flex;gap:8px;margin-top:12px}
+.rl-wa-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:#25D366;color:#fff;border:none;border-radius:8px;
+  padding:7px 14px;font-family:'Heebo',sans-serif;font-size:.82rem;font-weight:700;
+  cursor:pointer;text-decoration:none;transition:all .2s;
+}
+.rl-wa-btn:hover{background:#1ebe57;transform:translateY(-1px)}
+.rl-sel-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--rl-blue);color:#fff;border:none;border-radius:8px;
+  padding:7px 14px;font-family:'Heebo',sans-serif;font-size:.82rem;font-weight:700;
+  cursor:pointer;transition:all .2s;
+}
+.rl-sel-btn:hover{background:var(--rl-blue2)}
+.rl-course.sel .rl-sel-btn{background:var(--rl-cyan)}
 
 /* TIERS */
 .rl-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -264,76 +273,112 @@ a{color:inherit}
     </div>
   </div>
   <div class="rl-courses" id="cg">
-    <div class="rl-course c1" data-c="scratch" onclick="tc(this)">
-      <div class="rl-course-icon">🐱</div>
+    <div class="rl-course" data-c="scratch">
+      <div class="rl-course-img"><img src="/images/courses/scratch-new.webp" alt="Scratch"></div>
       <div class="rl-course-body">
         <h3>תכנות ב-Scratch</h3>
         <div class="grades">כיתות ג׳</div>
         <p>אנימציות, משחקונים, אלגוריתמים וחשיבה לוגית בסביבה צבעונית.</p>
+        <div class="rl-course-actions">
+          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20Scratch%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
+        </div>
       </div>
     </div>
-    <div class="rl-course c2" data-c="minecraft" onclick="tc(this)">
-      <div class="rl-course-icon">⛏️</div>
+    <div class="rl-course" data-c="minecraft">
+      <div class="rl-course-img"><img src="/images/courses/mc-worlds.webp" alt="Minecraft Education"></div>
       <div class="rl-course-body">
         <h3>Minecraft Education</h3>
         <div class="grades">כיתות ג׳–ד׳</div>
         <p>בניית עולמות, תכנות עם בלוקים, עבודת צוות ופרויקטים יצירתיים.</p>
+        <div class="rl-course-actions">
+          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20Minecraft%20Education%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
+        </div>
       </div>
     </div>
-    <div class="rl-course c3" data-c="roblox" onclick="tc(this)">
-      <div class="rl-course-icon">🎮</div>
+    <div class="rl-course" data-c="roblox">
+      <div class="rl-course-img"><img src="/images/courses/roblox-new.webp" alt="Roblox"></div>
       <div class="rl-course-body">
         <h3>פיתוח משחקים ב-Roblox</h3>
         <div class="grades">כיתות ד׳–ו׳</div>
         <p>עיצוב ופיתוח משחקים תלת-ממדיים ב-Roblox Studio וסקריפטינג.</p>
+        <div class="rl-course-actions">
+          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20Roblox%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
+        </div>
       </div>
     </div>
-    <div class="rl-course c4" data-c="3dprint" onclick="tc(this)">
-      <div class="rl-course-icon">🖨️</div>
+    <div class="rl-course" data-c="3dprint">
+      <div class="rl-course-img"><img src="/images/courses/3d-print.webp" alt="הדפסת תלת-מימד"></div>
       <div class="rl-course-body">
         <h3>עיצוב והדפסת תלת-מימד</h3>
         <div class="grades">כיתות ד׳–ו׳</div>
         <p>עיצוב ב-Tinkercad, מודלים תלת-ממדיים והדפסת יצירות אמיתיות.</p>
+        <div class="rl-course-actions">
+          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%94%D7%93%D7%A4%D7%A1%D7%AA%20%D7%AA%D7%9C%D7%AA-%D7%9E%D7%99%D7%9E%D7%93%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
+        </div>
       </div>
     </div>
-    <div class="rl-course c5" data-c="cyber" onclick="tc(this)">
-      <div class="rl-course-icon">🛡️</div>
+    <div class="rl-course" data-c="cyber">
+      <div class="rl-course-img"><img src="/images/programs/cyber-ai.webp" alt="סייבר ובינה מלאכותית"></div>
       <div class="rl-course-body">
         <h3>סייבר ובינה מלאכותית</h3>
         <div class="grades">כיתות ה׳–ו׳</div>
         <p>אבטחת מידע, כלי AI, חשיבה ביקורתית ואתגרי סייבר מעשיים.</p>
+        <div class="rl-course-actions">
+          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%A1%D7%99%D7%99%D7%91%D7%A8%20%D7%95%D7%91%D7%99%D7%A0%D7%94%20%D7%9E%D7%9C%D7%90%D7%9B%D7%95%D7%AA%D7%99%D7%AA%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
+        </div>
       </div>
     </div>
-    <div class="rl-course c6" data-c="webcode" onclick="tc(this)">
-      <div class="rl-course-icon">🌐</div>
+    <div class="rl-course" data-c="webcode">
+      <div class="rl-course-img"><img src="/images/programs/webmakers.webp" alt="WebCode"></div>
       <div class="rl-course-body">
         <h3>WebCode — בניית אתרים</h3>
         <div class="grades">כיתות ה׳–ו׳</div>
         <p>HTML, CSS ו-JavaScript — מרעיון ועד אתר אמיתי באינטרנט.</p>
+        <div class="rl-course-actions">
+          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20WebCode%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
+        </div>
       </div>
     </div>
-    <div class="rl-course c7" data-c="gameai" onclick="tc(this)">
-      <div class="rl-course-icon">🤖</div>
+    <div class="rl-course" data-c="gameai">
+      <div class="rl-course-img"><img src="/images/programs/craftom-ai.webp" alt="פיתוח משחקים עם AI"></div>
       <div class="rl-course-body">
         <h3>פיתוח משחקים עם AI</h3>
         <div class="grades">כיתות ד׳–ו׳</div>
         <p>שילוב בינה מלאכותית ביצירת משחקים, שלבים ודמויות חכמות.</p>
+        <div class="rl-course-actions">
+          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%A4%D7%99%D7%AA%D7%95%D7%97%20%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D%20%D7%A2%D7%9D%20AI%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
+        </div>
       </div>
     </div>
-    <div class="rl-course c8" data-c="robotics" onclick="tc(this)">
-      <div class="rl-course-icon">🚁</div>
+    <div class="rl-course" data-c="robotics">
+      <div class="rl-course-img"><img src="/images/programs/drone-mission.webp" alt="רובוטיקה ודרונים"></div>
       <div class="rl-course-body">
         <h3>רובוטיקה ודרונים</h3>
         <div class="grades">כיתות ד׳–ו׳</div>
         <p>תכנות דרונים Tello EDU, משימות טיסה, חיישנים ואתגרים הנדסיים.</p>
+        <div class="rl-course-actions">
+          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%A8%D7%95%D7%91%D7%95%D7%98%D7%99%D7%A7%D7%94%20%D7%95%D7%93%D7%A8%D7%95%D7%A0%D7%99%D7%9D%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
+        </div>
       </div>
     </div>
-    <div class="rl-course c9" data-c="algo" onclick="tc(this)">
-      <div class="rl-course-icon">🧩</div>
+    <div class="rl-course" data-c="algo">
+      <div class="rl-course-img"><img src="/images/programs/codestart-scratch.webp" alt="אלגוריתמיקה"></div>
       <div class="rl-course-body">
         <h3>אלגוריתמיקה — מתכנתים קטנים</h3>
         <div class="grades">כיתות ג׳</div>
         <p>חשיבה אלגוריתמית, פתרון בעיות, משחקי היגיון ומבוא לתכנות.</p>
+        <div class="rl-course-actions">
+          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%90%D7%9C%D7%92%D7%95%D7%A8%D7%99%D7%AA%D7%9E%D7%99%D7%A7%D7%94%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
+        </div>
       </div>
     </div>
   </div>
@@ -486,7 +531,7 @@ a{color:inherit}
   <div class="rl-contact-items">
     <a href="tel:0545663159">📞 אני חזן — 054-566-3159</a>
     <a href="mailto:info@hai.tech">📧 info@hai.tech</a>
-    <a href="https://wa.me/9725330277630">💬 וואטסאפ — 053-302-7763</a>
+    <a href="https://wa.me/972533027763">💬 וואטסאפ — 053-302-7763</a>
   </div>
 </div>
 
