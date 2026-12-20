@@ -11,8 +11,18 @@
 html,body{height:100%;overflow:hidden}
 body{font-family:Heebo,Arial,sans-serif;color:#fff;background:#0d0a1a}
 
-.page{height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(16px,2.5vh,28px) clamp(16px,3vw,40px);overflow:hidden;
-background:radial-gradient(ellipse at 25% 15%,rgba(108,59,209,.3) 0%,transparent 55%),radial-gradient(ellipse at 75% 85%,rgba(18,179,199,.2) 0%,transparent 50%),linear-gradient(170deg,#0d0a1a 0%,#1a1040 50%,#0d0a1a 100%)}
+.page{position:relative;height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(16px,2.5vh,28px) clamp(16px,3vw,40px);overflow:hidden;
+background:
+  radial-gradient(ellipse at 20% 20%,rgba(108,59,209,.45) 0%,transparent 50%),
+  radial-gradient(ellipse at 80% 80%,rgba(18,179,199,.3) 0%,transparent 45%),
+  linear-gradient(170deg,rgba(13,10,26,.92) 0%,rgba(26,16,64,.75) 40%,rgba(13,10,26,.88) 70%,rgba(13,10,26,.95) 100%),
+  url('images/institutions/generated/kivunim-hero-teens-ai.webp') center/cover no-repeat;
+background-color:#0d0a1a}
+
+.deco-film{position:absolute;left:-5%;bottom:-8%;width:clamp(220px,30vw,420px);opacity:.18;pointer-events:none;z-index:0;filter:blur(1px)}
+.deco-film img{width:100%;height:auto}
+
+.top-bar,.main,.bottom{position:relative;z-index:1}
 
 /* ─── header ─── */
 .top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(8px,1.5vh,16px)}
@@ -26,29 +36,32 @@ background:radial-gradient(ellipse at 25% 15%,rgba(108,59,209,.3) 0%,transparent
 
 /* left column */
 .left{display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.5vh,18px)}
-.left h1{font-size:clamp(28px,4.5vw,54px);font-weight:900;line-height:1.08}
+.left h1{font-size:clamp(28px,4.5vw,54px);font-weight:900;line-height:1.08;text-shadow:0 2px 20px rgba(0,0,0,.5)}
 .left h1 span{background:linear-gradient(135deg,var(--cyan),#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.left .sub{font-size:clamp(13px,1.5vw,17px);color:rgba(255,255,255,.7);line-height:1.5;max-width:480px}
-.hook{font-size:clamp(13px,1.4vw,16px);color:rgba(255,255,255,.5);font-weight:300;line-height:1.5;border-right:3px solid var(--cyan);padding-right:12px}
+.left .sub{font-size:clamp(13px,1.5vw,17px);color:rgba(255,255,255,.8);line-height:1.5;max-width:480px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.hook{font-size:clamp(13px,1.4vw,16px);color:rgba(255,255,255,.6);font-weight:300;line-height:1.5;border-right:3px solid var(--cyan);padding-right:12px;text-shadow:0 1px 6px rgba(0,0,0,.3)}
 .hook em{font-style:normal;color:var(--cyan);font-weight:600}
 
+.showcase{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 4px 30px rgba(108,59,209,.25),0 0 60px rgba(18,179,199,.1);max-height:clamp(80px,12vh,140px)}
+.showcase img{width:100%;height:100%;object-fit:cover;display:block}
+
 .tools-row{display:flex;gap:clamp(8px,1vw,14px)}
-.tool{flex:1;padding:clamp(8px,1vh,14px) clamp(6px,.8vw,12px);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;text-align:center}
+.tool{flex:1;padding:clamp(8px,1vh,14px) clamp(6px,.8vw,12px);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:12px;text-align:center}
 .tool .name{font-size:clamp(13px,1.3vw,17px);font-weight:800;margin-bottom:2px}
-.tool .role{font-size:clamp(10px,.9vw,12px);color:rgba(255,255,255,.45);line-height:1.35}
+.tool .role{font-size:clamp(10px,.9vw,12px);color:rgba(255,255,255,.5);line-height:1.35}
 
 /* right column */
 .right{display:flex;flex-direction:column;gap:clamp(10px,1.3vh,16px);justify-content:center}
 
 .features{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,.8vh,10px)}
-.feat{display:flex;gap:8px;padding:clamp(7px,.9vh,12px) clamp(8px,1vw,14px);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;align-items:flex-start}
+.feat{display:flex;gap:8px;padding:clamp(7px,.9vh,12px) clamp(8px,1vw,14px);background:rgba(255,255,255,.07);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1);border-radius:12px;align-items:flex-start}
 .feat .ic{font-size:clamp(16px,1.8vw,22px);flex:none;margin-top:1px}
 .feat h4{font-size:clamp(12px,1.1vw,14px);font-weight:700;margin-bottom:1px}
-.feat p{font-size:clamp(10px,.85vw,12px);color:rgba(255,255,255,.5);line-height:1.35}
+.feat p{font-size:clamp(10px,.85vw,12px);color:rgba(255,255,255,.55);line-height:1.35}
 
-.product{text-align:center;padding:clamp(10px,1.2vh,16px);background:linear-gradient(135deg,rgba(108,59,209,.2),rgba(18,179,199,.15));border:1px solid rgba(108,59,209,.25);border-radius:14px}
+.product{text-align:center;padding:clamp(10px,1.2vh,16px);background:linear-gradient(135deg,rgba(108,59,209,.25),rgba(18,179,199,.18));backdrop-filter:blur(8px);border:1px solid rgba(108,59,209,.3);border-radius:14px}
 .product h3{font-size:clamp(14px,1.5vw,18px);font-weight:800;margin-bottom:3px}
-.product p{font-size:clamp(11px,1vw,13px);color:rgba(255,255,255,.6);line-height:1.4}
+.product p{font-size:clamp(11px,1vw,13px);color:rgba(255,255,255,.65);line-height:1.4}
 
 /* ─── bottom bar ─── */
 .bottom{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,24px);margin-top:clamp(8px,1.5vh,16px);flex-wrap:wrap}
@@ -56,17 +69,17 @@ background:radial-gradient(ellipse at 25% 15%,rgba(108,59,209,.3) 0%,transparent
 .stats{display:flex;gap:clamp(10px,1.5vw,20px)}
 .stat{text-align:center}
 .stat .val{font-size:clamp(22px,2.5vw,32px);font-weight:900;background:linear-gradient(135deg,var(--purple),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
-.stat .label{font-size:clamp(10px,.9vw,12px);color:rgba(255,255,255,.45);margin-top:2px}
+.stat .label{font-size:clamp(10px,.9vw,12px);color:rgba(255,255,255,.5);margin-top:2px}
 
 .price{text-align:center}
-.price .amount{font-size:clamp(28px,3.5vw,42px);font-weight:900;color:var(--cyan);line-height:1}
+.price .amount{font-size:clamp(28px,3.5vw,42px);font-weight:900;color:var(--cyan);line-height:1;text-shadow:0 0 30px rgba(18,179,199,.3)}
 .price .per{font-size:clamp(11px,1vw,13px);color:rgba(255,255,255,.5)}
 .price .total{font-size:clamp(12px,1.1vw,14px);font-weight:600;color:rgba(255,255,255,.7)}
 
-.cta-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--cyan),#0d9bab);color:#fff;padding:clamp(10px,1.3vh,16px) clamp(20px,2.5vw,36px);border-radius:50px;font-size:clamp(14px,1.5vw,18px);font-weight:700;text-decoration:none;box-shadow:0 6px 24px rgba(18,179,199,.35);transition:transform .2s}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--cyan),#0d9bab);color:#fff;padding:clamp(10px,1.3vh,16px) clamp(20px,2.5vw,36px);border-radius:50px;font-size:clamp(14px,1.5vw,18px);font-weight:700;text-decoration:none;box-shadow:0 6px 24px rgba(18,179,199,.35),0 0 40px rgba(18,179,199,.15);transition:transform .2s}
 .cta-btn:hover{transform:translateY(-2px)}
 
-.footer-note{font-size:clamp(9px,.8vw,11px);color:rgba(255,255,255,.3);text-align:center;width:100%;margin-top:clamp(4px,.5vh,8px)}
+.footer-note{font-size:clamp(9px,.8vw,11px);color:rgba(255,255,255,.35);text-align:center;width:100%;margin-top:clamp(4px,.5vh,8px)}
 
 /* ─── mobile: stack vertically ─── */
 @media(max-width:800px){
@@ -78,12 +91,17 @@ background:radial-gradient(ellipse at 25% 15%,rgba(108,59,209,.3) 0%,transparent
   .tool{min-width:calc(33% - 8px)}
   .bottom{flex-direction:column;text-align:center}
   .stats{justify-content:center}
+  .showcase{max-height:160px}
+  .deco-film{display:none}
 }
 @media(max-width:500px){
   .features{grid-template-columns:1fr}
 }
 </style></head><body>
 <div class="page">
+
+<!-- decorative film element -->
+<div class="deco-film"><img src="images/institutions/generated/kivunim-ai-film-abstract.webp" alt="" loading="lazy"></div>
 
 <!-- header -->
 <div class="top-bar">
@@ -98,7 +116,7 @@ background:radial-gradient(ellipse at 25% 15%,rgba(108,59,209,.3) 0%,transparent
 <div class="left">
 <h1>מרעיון<br>לסרטון <span>AI</span></h1>
 <div class="sub">סדנה שבה ילדים לומדים לעבוד עם כלי AI אמיתיים ובונים סרט מאפס — תמונות, וידאו, מוזיקה ואפקטים. 12 מפגשים של 90 דקות.</div>
-<div class="hook">AI כבר יוצר סרטים, מוזיקה ואפקטים.<br>השאלה היא לא <em>אם</em> הילדים ישתמשו בזה — אלא <em>מתי ילמדו</em> לעשות את זה נכון.</div>
+<div class="showcase"><img src="images/institutions/ai-creators.webp" alt="ילדים יוצרים עם AI בכיתה"></div>
 <div class="tools-row">
 <div class="tool"><div class="name">Claude</div><div class="role">תסריטים ופרומפטים</div></div>
 <div class="tool"><div class="name">Gemini</div><div class="role">תמונות וסטוריבורד</div></div>
