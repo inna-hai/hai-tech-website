@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תוכניות טכנולוגיה וחדשנות לבתי ספר בראשון לציון | דרך ההייטק</title>
+<meta name="description" content="תוכניות מאושרות גפ״ן ותל״ן לבתי ספר בראשון לציון — Scratch, Minecraft, רובוטיקה, סייבר, AI ועוד. הטבת הרשמה מוקדמת עד 31.12.">
+<link rel="canonical" href="https://hai.tech/rishon-lezion-programs">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hai.tech/rishon-lezion-programs">
+<meta property="og:title" content="תוכניות טכנולוגיה לבתי ספר בראשון לציון | דרך ההייטק">
+<meta property="og:description" content="חליפה מותאמת אישית למנהלי ראשון לציון — 9 תוכניות דיגיטליות, הטבות כמותיות, סדנאות AI וגלישה בטוחה.">
+<meta property="og:image" content="https://hai.tech/images/brand/logo-haitech-transparent.webp">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/jpeg" href="/images/brand/logo.webp">
+<link rel="stylesheet" href="/css/cookie-consent.css">
+<style>
+:root{
+  --rl-bg:#f4f8ff;--rl-paper:#fff;--rl-text:#172033;--rl-muted:#5b6880;
+  --rl-blue:#1f6feb;--rl-blue2:#174ea6;--rl-cyan:#00a6a6;
+  --rl-gold:#ff9800;--rl-gold-dark:#f57c00;--rl-green:#2e7d32;
+  --rl-border:#dce7f5;
+  --rl-shadow:0 22px 60px rgba(23,32,51,.11);
+  --rl-soft:0 12px 32px rgba(31,111,235,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Heebo',Arial,sans-serif;background:radial-gradient(circle at 96% 0,rgba(31,111,235,.16),transparent 32%),radial-gradient(circle at 0 100%,rgba(0,166,166,.14),transparent 30%),linear-gradient(180deg,#f7fbff 0%,#edf6ff 100%);color:var(--rl-text);line-height:1.7}
+a{color:inherit}
+
+.rl-page{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:32px 0 42px;position:relative;z-index:1}
+
+/* PROMO BAR */
+.rl-promo{
+  position:sticky;top:0;z-index:100;
+  background:linear-gradient(135deg,#ff9800,#ff5722);color:#fff;
+  padding:14px 20px;text-align:center;font-weight:700;font-size:1.05rem;
+  box-shadow:0 4px 20px rgba(255,87,34,.3);
+}
+.rl-promo .code{
+  background:#fff;color:#ff5722;padding:3px 14px;border-radius:6px;
+  font-family:monospace;font-size:1.15rem;font-weight:900;margin:0 6px;
+}
+
+/* HERO */
+.rl-hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#fff 0%,#eaf3ff 58%,#e8fbf7 100%);
+  border:1px solid var(--rl-border);border-radius:34px;
+  padding:42px;box-shadow:var(--rl-shadow);margin-bottom:24px;
+}
+.rl-hero::after{content:"";position:absolute;inset:auto -90px -110px auto;width:310px;height:310px;border-radius:50%;background:rgba(31,111,235,.10)}
+.rl-hero-logo{height:60px;margin-bottom:16px}
+.rl-eyebrow{
+  display:inline-flex;gap:8px;align-items:center;
+  background:#e8fbf7;color:#006d6d;border:1px solid rgba(0,166,166,.22);
+  padding:7px 15px;border-radius:999px;font-size:.95rem;font-weight:800;
+  margin-bottom:14px;position:relative;z-index:1;
+}
+.rl-hero h1{margin:0 0 10px;font-size:clamp(2rem,4.5vw,3.5rem);line-height:1.08;color:var(--rl-blue2);letter-spacing:-.04em;position:relative;z-index:1}
+.rl-hero-sub{max-width:800px;margin:14px 0 0;color:var(--rl-muted);font-size:1.05rem;font-weight:700;position:relative;z-index:1}
+.rl-hero-stats{display:flex;gap:24px;margin-top:24px;flex-wrap:wrap;position:relative;z-index:1}
+.rl-stat{background:rgba(255,255,255,.8);border:1px solid var(--rl-border);border-radius:16px;padding:14px 20px;text-align:center;min-width:100px}
+.rl-stat .num{display:block;font-size:1.6rem;font-weight:900;color:var(--rl-blue2)}
+.rl-stat .lbl{font-size:.82rem;color:var(--rl-muted);font-weight:600}
+.rl-countdown{display:flex;gap:12px;margin-top:20px;position:relative;z-index:1}
+.rl-cd-item{text-align:center}
+.rl-cd-item .n{display:block;font-size:1.5rem;font-weight:900;background:var(--rl-blue2);color:#fff;width:48px;height:48px;line-height:48px;border-radius:10px}
+.rl-cd-item .l{font-size:.7rem;color:var(--rl-muted);font-weight:700;margin-top:2px}
+
+/* SECTION */
+.rl-section{margin:28px 0}
+.rl-section-title{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}
+.rl-section-title h2{margin:0;color:var(--rl-blue2);font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.08;letter-spacing:-.03em}
+.rl-section-title p{margin:0;color:var(--rl-muted);font-weight:700;max-width:600px}
+
+/* COURSE CARDS */
+.rl-courses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rl-course{
+  background:var(--rl-paper);border:2px solid transparent;border-radius:22px;
+  overflow:hidden;box-shadow:var(--rl-soft);cursor:pointer;transition:all .25s;
+}
+.rl-course:hover{transform:translateY(-3px);box-shadow:var(--rl-shadow)}
+.rl-course.sel{border-color:var(--rl-cyan);background:#f0fffe}
+.rl-course.sel::before{
+  content:'✓';position:absolute;top:10px;left:10px;
+  background:var(--rl-cyan);color:#fff;width:26px;height:26px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.85rem;z-index:2;
+}
+.rl-course{position:relative}
+.rl-course-icon{height:100px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;color:#fff}
+.c1 .rl-course-icon{background:linear-gradient(135deg,#ff6f00,#ffa000)}
+.c2 .rl-course-icon{background:linear-gradient(135deg,#1565c0,#42a5f5)}
+.c3 .rl-course-icon{background:linear-gradient(135deg,#2e7d32,#66bb6a)}
+.c4 .rl-course-icon{background:linear-gradient(135deg,#6a1b9a,#ab47bc)}
+.c5 .rl-course-icon{background:linear-gradient(135deg,#c62828,#ef5350)}
+.c6 .rl-course-icon{background:linear-gradient(135deg,#00695c,#26a69a)}
+.c7 .rl-course-icon{background:linear-gradient(135deg,#4527a0,#7e57c2)}
+.c8 .rl-course-icon{background:linear-gradient(135deg,#283593,#5c6bc0)}
+.c9 .rl-course-icon{background:linear-gradient(135deg,#bf360c,#ff7043)}
+.rl-course-body{padding:16px}
+.rl-course-body h3{margin:0 0 4px;font-size:1.05rem;font-weight:800;color:var(--rl-blue2)}
+.rl-course-body .grades{color:var(--rl-cyan);font-size:.82rem;font-weight:700}
+.rl-course-body p{margin:8px 0 0;color:var(--rl-muted);font-size:.88rem;line-height:1.5}
+
+/* TIERS */
+.rl-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rl-tier{
+  background:var(--rl-paper);border:2px solid var(--rl-border);border-radius:24px;
+  padding:28px 20px;text-align:center;transition:all .25s;position:relative;
+}
+.rl-tier.feat{border-color:var(--rl-gold);box-shadow:0 8px 32px rgba(255,152,0,.18)}
+.rl-tier.feat::before{
+  content:'הכי משתלם';position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--rl-gold);color:#fff;padding:4px 18px;border-radius:20px;
+  font-size:.82rem;font-weight:800;white-space:nowrap;
+}
+.rl-tier.active{border-color:var(--rl-cyan);background:#f0fffe}
+.rl-tier h3{margin:0 0 6px;font-size:1.15rem;font-weight:800;color:var(--rl-blue2)}
+.rl-tier .count{font-size:2.4rem;font-weight:900;color:var(--rl-cyan)}
+.rl-tier .count span{font-size:.9rem;font-weight:400;color:var(--rl-muted)}
+.rl-tier ul{list-style:none;padding:0;margin:14px 0 0;text-align:right}
+.rl-tier ul li{padding:5px 0;font-size:.9rem;border-bottom:1px solid #f0f0f0}
+.rl-tier ul li::before{content:'✓ ';color:var(--rl-green);font-weight:700}
+.rl-tier ul li.bonus::before{content:'🎁 '}
+
+/* EXTRAS */
+.rl-extras{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rl-extra{
+  background:var(--rl-paper);border:2px solid transparent;border-radius:18px;
+  padding:20px;box-shadow:var(--rl-soft);cursor:pointer;transition:all .25s;position:relative;
+}
+.rl-extra:hover{transform:translateY(-2px);box-shadow:var(--rl-shadow)}
+.rl-extra.sel{border-color:var(--rl-cyan);background:#f0fffe}
+.rl-extra .ico{font-size:2rem;margin-bottom:8px}
+.rl-extra h4{margin:0 0 4px;font-size:1rem;font-weight:800;color:var(--rl-blue2)}
+.rl-extra p{margin:0;color:var(--rl-muted);font-size:.85rem}
+.rl-tag{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:12px;font-size:.72rem;font-weight:700}
+.tag-ai{background:#e3f2fd;color:#1565c0}
+.tag-safe{background:#e8f5e9;color:#2e7d32}
+
+/* FORM */
+.rl-form-wrap{
+  background:linear-gradient(135deg,#fff 0%,#eaf3ff 58%,#e8fbf7 100%);
+  border:1px solid var(--rl-border);border-radius:30px;
+  padding:36px;box-shadow:var(--rl-shadow);
+}
+.rl-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.rl-fg{margin-bottom:16px}
+.rl-fg label{display:block;font-weight:700;margin-bottom:4px;color:var(--rl-blue2);font-size:.95rem}
+.rl-fg input,.rl-fg select,.rl-fg textarea{
+  width:100%;padding:11px 14px;border:2px solid var(--rl-border);border-radius:12px;
+  font-family:'Heebo',sans-serif;font-size:1rem;transition:border-color .2s;background:#fff;
+}
+.rl-fg input:focus,.rl-fg select:focus,.rl-fg textarea:focus{outline:none;border-color:var(--rl-cyan)}
+.rl-selected{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.rl-stag{
+  background:var(--rl-cyan);color:#fff;padding:5px 12px;border-radius:16px;
+  font-size:.82rem;font-weight:600;display:inline-flex;align-items:center;gap:5px;
+}
+.rl-stag .x{cursor:pointer;font-size:1rem}
+.rl-promo-row{display:flex;gap:10px}
+.rl-promo-row input{flex:1}
+.rl-promo-btn{
+  padding:11px 20px;background:var(--rl-gold);color:#fff;border:none;border-radius:12px;
+  font-family:'Heebo',sans-serif;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.rl-promo-status{margin-top:4px;font-size:.88rem;font-weight:700}
+.rl-promo-status.ok{color:var(--rl-green)}
+.rl-promo-status.bad{color:#e53935}
+.rl-current-tier{
+  background:linear-gradient(135deg,#e3f2fd,#e0f7fa);border-radius:14px;
+  padding:14px 18px;margin:16px 0;text-align:center;font-weight:700;color:var(--rl-blue2);
+}
+.rl-current-tier .tn{font-size:1.2rem;font-weight:900;color:var(--rl-cyan)}
+.rl-current-tier .tb{font-size:.85rem;color:var(--rl-muted);margin-top:2px}
+.rl-submit{
+  display:block;width:100%;padding:15px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,#174ea6 0%,#1f6feb 55%,#00a6a6 100%);
+  color:#fff;font-family:'Heebo',sans-serif;font-size:1.15rem;font-weight:800;
+  cursor:pointer;transition:all .3s;box-shadow:0 8px 24px rgba(31,111,235,.25);
+}
+.rl-submit:hover{opacity:.92;transform:translateY(-1px)}
+
+/* CONTACT */
+.rl-contact{
+  background:linear-gradient(135deg,#174ea6,#1f6feb,#00a6a6);color:#fff;
+  border-radius:26px;padding:28px;text-align:center;margin:28px 0;box-shadow:var(--rl-shadow);
+}
+.rl-contact h3{margin:0 0 8px;font-size:1.4rem;color:#fff}
+.rl-contact-items{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-top:14px}
+.rl-contact-items a{color:#fff;text-decoration:none;font-weight:700;display:flex;align-items:center;gap:6px}
+.rl-contact-items a:hover{text-decoration:underline}
+
+/* MODAL */
+.rl-modal-bg{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:200;align-items:center;justify-content:center}
+.rl-modal-bg.show{display:flex}
+.rl-modal{background:#fff;border-radius:24px;padding:40px;max-width:480px;width:90%;text-align:center}
+.rl-modal .mi{font-size:3.5rem;margin-bottom:14px}
+.rl-modal h2{color:var(--rl-blue2);margin:0 0 10px}
+.rl-modal p{color:var(--rl-muted);margin:0 0 20px}
+.rl-modal .mb{display:inline-block;padding:11px 28px;background:linear-gradient(135deg,#174ea6,#1f6feb);color:#fff;border:none;border-radius:12px;font-family:'Heebo',sans-serif;font-weight:800;cursor:pointer;font-size:1rem}
+
+/* CATALOG LINK */
+.rl-catalog-link{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--rl-border);border-radius:999px;
+  padding:10px 20px;font-weight:800;color:var(--rl-blue2);text-decoration:none;
+  box-shadow:var(--rl-soft);margin-top:16px;position:relative;z-index:1;
+}
+.rl-catalog-link:hover{background:#f0f7ff}
+
+@media(max-width:860px){
+  .rl-courses,.rl-tiers,.rl-extras{grid-template-columns:1fr 1fr}
+  .rl-form-row{grid-template-columns:1fr}
+}
+@media(max-width:580px){
+  .rl-courses,.rl-tiers,.rl-extras{grid-template-columns:1fr}
+  .rl-hero{padding:28px 20px}
+  .rl-tier.feat{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<div class="rl-promo">
+  🎉 הטבת הרשמה מוקדמת — הזינו קוד <span class="code">RISHON25</span> וקבלו 10% הנחה! בתוקף עד 31.12.2026
+</div>
+
+<div class="rl-page">
+
+<!-- HERO -->
+<div class="rl-hero">
+  <img src="/images/brand/logo-haitech-transparent.webp" alt="דרך ההייטק" class="rl-hero-logo">
+  <div class="rl-eyebrow">🎓 חליפה מותאמת למנהלי ראשון לציון</div>
+  <h1>תוכניות טכנולוגיה וחדשנות לבתי ספר</h1>
+  <p class="rl-hero-sub">תוכניות מאושרות גפ״ן ותל״ן | מדריכים מוסמכים ומקצועיים | תוכנות ואפליקציות מותאמות ומקוריות</p>
+  <div class="rl-hero-stats">
+    <div class="rl-stat"><span class="num">9</span><span class="lbl">תוכניות לבחירה</span></div>
+    <div class="rl-stat"><span class="num">16</span><span class="lbl">מפגשים בשנה</span></div>
+    <div class="rl-stat"><span class="num">45</span><span class="lbl">דקות למפגש</span></div>
+    <div class="rl-stat"><span class="num">ג׳–ו׳</span><span class="lbl">שכבות גיל</span></div>
+  </div>
+  <div class="rl-countdown" id="cd">
+    <div class="rl-cd-item"><span class="n" id="cdd">0</span><span class="l">ימים</span></div>
+    <div class="rl-cd-item"><span class="n" id="cdh">0</span><span class="l">שעות</span></div>
+    <div class="rl-cd-item"><span class="n" id="cdm">0</span><span class="l">דקות</span></div>
+  </div>
+  <a href="https://hai.tech/catalog_digital_courses_grades_3_6_with_images" class="rl-catalog-link">📖 צפו בקטלוג המלא</a>
+</div>
+
+<!-- COURSES -->
+<div class="rl-section" id="courses">
+  <div class="rl-section-title">
+    <div>
+      <h2>בחרו את התוכניות שלכם</h2>
+      <p>לחצו על התוכניות שמעניינות — ככל שתבחרו יותר, ההטבות גדלות!</p>
+    </div>
+  </div>
+  <div class="rl-courses" id="cg">
+    <div class="rl-course c1" data-c="scratch" onclick="tc(this)">
+      <div class="rl-course-icon">🐱</div>
+      <div class="rl-course-body">
+        <h3>תכנות ב-Scratch</h3>
+        <div class="grades">כיתות ג׳</div>
+        <p>אנימציות, משחקונים, אלגוריתמים וחשיבה לוגית בסביבה צבעונית.</p>
+      </div>
+    </div>
+    <div class="rl-course c2" data-c="minecraft" onclick="tc(this)">
+      <div class="rl-course-icon">⛏️</div>
+      <div class="rl-course-body">
+        <h3>Minecraft Education</h3>
+        <div class="grades">כיתות ג׳–ד׳</div>
+        <p>בניית עולמות, תכנות עם בלוקים, עבודת צוות ופרויקטים יצירתיים.</p>
+      </div>
+    </div>
+    <div class="rl-course c3" data-c="roblox" onclick="tc(this)">
+      <div class="rl-course-icon">🎮</div>
+      <div class="rl-course-body">
+        <h3>פיתוח משחקים ב-Roblox</h3>
+        <div class="grades">כיתות ד׳–ו׳</div>
+        <p>עיצוב ופיתוח משחקים תלת-ממדיים ב-Roblox Studio וסקריפטינג.</p>
+      </div>
+    </div>
+    <div class="rl-course c4" data-c="3dprint" onclick="tc(this)">
+      <div class="rl-course-icon">🖨️</div>
+      <div class="rl-course-body">
+        <h3>עיצוב והדפסת תלת-מימד</h3>
+        <div class="grades">כיתות ד׳–ו׳</div>
+        <p>עיצוב ב-Tinkercad, מודלים תלת-ממדיים והדפסת יצירות אמיתיות.</p>
+      </div>
+    </div>
+    <div class="rl-course c5" data-c="cyber" onclick="tc(this)">
+      <div class="rl-course-icon">🛡️</div>
+      <div class="rl-course-body">
+        <h3>סייבר ובינה מלאכותית</h3>
+        <div class="grades">כיתות ה׳–ו׳</div>
+        <p>אבטחת מידע, כלי AI, חשיבה ביקורתית ואתגרי סייבר מעשיים.</p>
+      </div>
+    </div>
+    <div class="rl-course c6" data-c="webcode" onclick="tc(this)">
+      <div class="rl-course-icon">🌐</div>
+      <div class="rl-course-body">
+        <h3>WebCode — בניית אתרים</h3>
+        <div class="grades">כיתות ה׳–ו׳</div>
+        <p>HTML, CSS ו-JavaScript — מרעיון ועד אתר אמיתי באינטרנט.</p>
+      </div>
+    </div>
+    <div class="rl-course c7" data-c="gameai" onclick="tc(this)">
+      <div class="rl-course-icon">🤖</div>
+      <div class="rl-course-body">
+        <h3>פיתוח משחקים עם AI</h3>
+        <div class="grades">כיתות ד׳–ו׳</div>
+        <p>שילוב בינה מלאכותית ביצירת משחקים, שלבים ודמויות חכמות.</p>
+      </div>
+    </div>
+    <div class="rl-course c8" data-c="robotics" onclick="tc(this)">
+      <div class="rl-course-icon">🚁</div>
+      <div class="rl-course-body">
+        <h3>רובוטיקה ודרונים</h3>
+        <div class="grades">כיתות ד׳–ו׳</div>
+        <p>תכנות דרונים Tello EDU, משימות טיסה, חיישנים ואתגרים הנדסיים.</p>
+      </div>
+    </div>
+    <div class="rl-course c9" data-c="algo" onclick="tc(this)">
+      <div class="rl-course-icon">🧩</div>
+      <div class="rl-course-body">
+        <h3>אלגוריתמיקה — מתכנתים קטנים</h3>
+        <div class="grades">כיתות ג׳</div>
+        <p>חשיבה אלגוריתמית, פתרון בעיות, משחקי היגיון ומבוא לתכנות.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIERS -->
+<div class="rl-section" id="tiers">
+  <div class="rl-section-title">
+    <div>
+      <h2>ככל שמעמיסים יותר — ההטבות גדלות</h2>
+      <p>בחרו יותר תוכניות וקבלו הטבות בלעדיות ללא עלות נוסף</p>
+    </div>
+  </div>
+  <div class="rl-tiers">
+    <div class="rl-tier" id="t1">
+      <h3>מסלול בסיס</h3>
+      <div class="count">1–2 <span>תוכניות</span></div>
+      <ul>
+        <li>תוכנית שנתית מלאה (16 מפגשים)</li>
+        <li>מדריך מוסמך ומקצועי</li>
+        <li>תוכנות ואפליקציות מותאמות</li>
+        <li>תעודות סיום לתלמידים</li>
+        <li>10% הנחה עם קוד הרשמה מוקדמת</li>
+      </ul>
+    </div>
+    <div class="rl-tier feat" id="t2">
+      <h3>מסלול מורחב</h3>
+      <div class="count">3–4 <span>תוכניות</span></div>
+      <ul>
+        <li>כל מה שבמסלול בסיס</li>
+        <li class="bonus">קורס דיגיטלי חינם למורים</li>
+        <li class="bonus">סדנת בינה מלאכותית למורים</li>
+        <li class="bonus">ליווי פדגוגי צמוד</li>
+      </ul>
+    </div>
+    <div class="rl-tier" id="t3">
+      <h3>מסלול פרימיום</h3>
+      <div class="count">5+ <span>תוכניות</span></div>
+      <ul>
+        <li>כל מה שבמסלול מורחב</li>
+        <li class="bonus">סיור בפארק ההייטק</li>
+        <li class="bonus">יום שיא טכנולוגי לבית הספר</li>
+        <li class="bonus">תערוכת סיום עם ההורים</li>
+        <li class="bonus">חבילת שיווק לבית הספר</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- EXTRAS -->
+<div class="rl-section" id="extras">
+  <div class="rl-section-title">
+    <div>
+      <h2>מוצרים נוספים — ינואר ופברואר 2027</h2>
+      <p>חודש הבינה המלאכותית ושבוע הגלישה הבטוחה — אנחנו מכינים הכל</p>
+    </div>
+  </div>
+  <div class="rl-extras" id="eg">
+    <div class="rl-extra" data-e="ai-day" onclick="te(this)">
+      <div class="ico">🧠</div>
+      <h4>יום שיא — בינה מלאכותית</h4>
+      <p>יום פעילות מרוכז לפי שכבות: סדנאות, הדגמות חיות ואתגרי AI.</p>
+      <span class="rl-tag tag-ai">חודש ה-AI — ינואר</span>
+    </div>
+    <div class="rl-extra" data-e="ai-teachers" onclick="te(this)">
+      <div class="ico">👩‍🏫</div>
+      <h4>סדנת AI אפקטיבית למורים</h4>
+      <p>סדנה מעשית — שילוב כלי AI בהוראה, בהערכה ובמשוב לתלמידים.</p>
+      <span class="rl-tag tag-ai">חודש ה-AI — ינואר</span>
+    </div>
+    <div class="rl-extra" data-e="ai-parents" onclick="te(this)">
+      <div class="ico">👨‍👩‍👧‍👦</div>
+      <h4>סדנאות הורים ותלמידים — AI</h4>
+      <p>חוויה משותפת: גילוי עולם ה-AI דרך משימות, יצירה וניסויים.</p>
+      <span class="rl-tag tag-ai">חודש ה-AI — ינואר</span>
+    </div>
+    <div class="rl-extra" data-e="escape" onclick="te(this)">
+      <div class="ico">🔐</div>
+      <h4>חדר בריחה — גלישה בטוחה</h4>
+      <p>חדר בריחה דיגיטלי בנושא אבטחת מידע, פישינג ובריונות ברשת.</p>
+      <span class="rl-tag tag-safe">שבוע גלישה בטוחה — פברואר</span>
+    </div>
+    <div class="rl-extra" data-e="lecture" onclick="te(this)">
+      <div class="ico">🎤</div>
+      <h4>הרצאות מונחות — גלישה בטוחה</h4>
+      <p>הרצאות אינטראקטיביות על זהות דיגיטלית, פרטיות ושימוש אחראי.</p>
+      <span class="rl-tag tag-safe">שבוע גלישה בטוחה — פברואר</span>
+    </div>
+    <div class="rl-extra" data-e="safe-parents" onclick="te(this)">
+      <div class="ico">🛡️</div>
+      <h4>סדנאות הורים — גלישה בטוחה</h4>
+      <p>כלים מעשיים להורים: הגנה על ילדים ברשת, בקרת הורים ומודעות.</p>
+      <span class="rl-tag tag-safe">שבוע גלישה בטוחה — פברואר</span>
+    </div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="rl-section" id="register">
+  <div class="rl-section-title">
+    <div>
+      <h2>הרשמה לתוכניות</h2>
+      <p>מלאו את הטופס ונחזור אליכם תוך יום עסקים אחד עם הצעה מותאמת</p>
+    </div>
+  </div>
+  <div class="rl-form-wrap">
+    <form id="rf" onsubmit="sf(event)">
+      <div class="rl-form-row">
+        <div class="rl-fg"><label>שם מלא *</label><input type="text" name="name" required placeholder="שם ושם משפחה"></div>
+        <div class="rl-fg"><label>תפקיד *</label><input type="text" name="role" required placeholder="מנהל/ת, רכז/ת, מורה"></div>
+      </div>
+      <div class="rl-form-row">
+        <div class="rl-fg"><label>שם בית הספר *</label><input type="text" name="school" required placeholder="שם המוסד"></div>
+        <div class="rl-fg"><label>עיר *</label><input type="text" name="city" value="ראשון לציון" required></div>
+      </div>
+      <div class="rl-form-row">
+        <div class="rl-fg"><label>טלפון *</label><input type="tel" name="phone" required placeholder="050-0000000" dir="ltr"></div>
+        <div class="rl-fg"><label>אימייל *</label><input type="email" name="email" required placeholder="email@school.co.il" dir="ltr"></div>
+      </div>
+      <div class="rl-fg">
+        <label>תוכניות שנבחרו (<span id="sc">0</span>)</label>
+        <div class="rl-selected" id="sp"><span style="color:#8899aa;font-size:.88rem">לחצו על התוכניות למעלה כדי לבחור</span></div>
+      </div>
+      <div class="rl-current-tier" id="ct" style="display:none">
+        <div>המסלול שלכם: <span class="tn" id="ctn"></span></div>
+        <div class="tb" id="ctb"></div>
+      </div>
+      <div class="rl-fg" id="ed" style="display:none">
+        <label>מוצרים נוספים שנבחרו</label>
+        <div class="rl-selected" id="se"></div>
+      </div>
+      <div class="rl-fg">
+        <label>קוד הטבה</label>
+        <div class="rl-promo-row">
+          <input type="text" name="promo" id="pc" placeholder="הזינו קוד הטבה" dir="ltr" style="text-transform:uppercase">
+          <button type="button" class="rl-promo-btn" onclick="cp()">בדיקה</button>
+        </div>
+        <div class="rl-promo-status" id="ps"></div>
+      </div>
+      <div class="rl-fg"><label>הערות / בקשות מיוחדות</label><textarea name="notes" rows="3" placeholder="שכבות רלוונטיות, העדפת ימים, שאלות..."></textarea></div>
+      <button type="submit" class="rl-submit" id="sb">שלחו בקשת הרשמה</button>
+    </form>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="rl-contact">
+  <h3>רוצים לשמוע עוד? דברו איתנו</h3>
+  <p style="opacity:.9;font-weight:600">מנהלים יקרים, אנחנו כאן בשבילכם — לכל שאלה, התאמה או פגישת היכרות</p>
+  <div class="rl-contact-items">
+    <a href="tel:0545663159">📞 אני חזן — 054-566-3159</a>
+    <a href="mailto:info@hai.tech">📧 info@hai.tech</a>
+    <a href="https://wa.me/9725330277630">💬 וואטסאפ — 053-302-7763</a>
+  </div>
+</div>
+
+</div><!-- rl-page -->
+
+<footer style="background:#172033;color:#8899aa;padding:18px;text-align:center;font-size:.82rem">
+  © 2026 דרך ההייטק — תוכניות טכנולוגיה וחדשנות לבתי ספר | כל הזכויות שמורות
+</footer>
+
+<!-- MODAL -->
+<div class="rl-modal-bg" id="modal">
+  <div class="rl-modal">
+    <div class="mi">🎉</div>
+    <h2>הבקשה נשלחה בהצלחה!</h2>
+    <p>תודה רבה! נחזור אליכם תוך יום עסקים אחד עם הצעה מותאמת.</p>
+    <button class="mb" onclick="document.getElementById('modal').classList.remove('show')">סגירה</button>
+  </div>
+</div>
+
+<script>
+const C={scratch:'תכנות ב-Scratch',minecraft:'Minecraft Education',roblox:'פיתוח משחקים ב-Roblox','3dprint':'עיצוב והדפסת תלת-מימד',cyber:'סייבר ובינה מלאכותית',webcode:'WebCode — בניית אתרים',gameai:'פיתוח משחקים עם AI',robotics:'רובוטיקה ודרונים',algo:'אלגוריתמיקה'};
+const E={'ai-day':'יום שיא — AI','ai-teachers':'סדנת AI למורים','ai-parents':'סדנאות הורים+תלמידים — AI',escape:'חדר בריחה — גלישה בטוחה',lecture:'הרצאות — גלישה בטוחה','safe-parents':'סדנאות הורים — גלישה בטוחה'};
+const T=[{n:1,x:2,nm:'מסלול בסיס',b:'הנחת הרשמה מוקדמת + תעודות סיום'},{n:3,x:4,nm:'מסלול מורחב',b:'+ קורס דיגיטלי למורים + סדנת AI + ליווי פדגוגי'},{n:5,x:99,nm:'מסלול פרימיום',b:'+ סיור בפארק ההייטק + יום שיא + תערוכת סיום + חבילת שיווק'}];
+let sc=new Set,se=new Set,pv=false;
+
+function tc(el){const id=el.dataset.c;sc.has(id)?sc.delete(id):sc.add(id);el.classList.toggle('sel');us()}
+function te(el){const id=el.dataset.e;se.has(id)?se.delete(id):se.add(id);el.classList.toggle('sel');ue()}
+
+function us(){
+  const sp=document.getElementById('sp'),n=sc.size;
+  document.getElementById('sc').textContent=n;
+  if(!n){sp.innerHTML='<span style="color:#8899aa;font-size:.88rem">לחצו על התוכניות למעלה כדי לבחור</span>';document.getElementById('ct').style.display='none';ht(-1);return}
+  sp.innerHTML=[...sc].map(id=>`<span class="rl-stag">${C[id]} <span class="x" onclick="event.stopPropagation();rc('${id}')">×</span></span>`).join('');
+  const t=T.find(t=>n>=t.n&&n<=t.x);
+  if(t){document.getElementById('ct').style.display='block';document.getElementById('ctn').textContent=t.nm;document.getElementById('ctb').textContent=t.b;ht(T.indexOf(t))}
+}
+function ht(i){['t1','t2','t3'].forEach((id,j)=>{const el=document.getElementById(id);el.classList.toggle('active',j===i)})}
+function rc(id){sc.delete(id);document.querySelector(`.rl-course[data-c="${id}"]`).classList.remove('sel');us()}
+function ue(){
+  const c=document.getElementById('se'),d=document.getElementById('ed');
+  if(!se.size){d.style.display='none';return}
+  d.style.display='block';
+  c.innerHTML=[...se].map(id=>`<span class="rl-stag">${E[id]} <span class="x" onclick="event.stopPropagation();re('${id}')">×</span></span>`).join('');
+}
+function re(id){se.delete(id);document.querySelector(`.rl-extra[data-e="${id}"]`).classList.remove('sel');ue()}
+
+function cp(){
+  const c=document.getElementById('pc').value.trim().toUpperCase(),s=document.getElementById('ps');
+  if(c==='RISHON25'){s.className='rl-promo-status ok';s.textContent='✓ קוד תקין! 10% הנחה';pv=true}
+  else if(!c){s.textContent='';pv=false}
+  else{s.className='rl-promo-status bad';s.textContent='✗ קוד לא תקין';pv=false}
+}
+
+function sf(ev){
+  ev.preventDefault();
+  const f=document.getElementById('rf'),d=new FormData(f);
+  const payload={name:d.get('name'),role:d.get('role'),school:d.get('school'),city:d.get('city'),phone:d.get('phone'),email:d.get('email'),programs:[...sc].map(id=>C[id]),extras:[...se].map(id=>E[id]),promoCode:d.get('promo')||'',promoValid:pv,tier:T.find(t=>sc.size>=t.n&&sc.size<=t.x)?.nm||'',notes:d.get('notes')||'',source:'rishon-lezion-landing',submittedAt:new Date().toISOString()};
+  const btn=document.getElementById('sb');btn.disabled=true;btn.textContent='שולח...';
+  fetch('https://crm.orma-ai.com/api/v1/leads/landing',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+  .then(r=>{if(!r.ok)throw new Error();return r.json()})
+  .then(()=>{showOk(f,btn)})
+  .catch(()=>{
+    const mb=encodeURIComponent(`שם: ${payload.name}\nתפקיד: ${payload.role}\nבי״ס: ${payload.school}\nעיר: ${payload.city}\nטלפון: ${payload.phone}\nאימייל: ${payload.email}\nתוכניות: ${payload.programs.join(', ')}\nנוספים: ${payload.extras.join(', ')}\nקוד: ${payload.promoCode}\nמסלול: ${payload.tier}\nהערות: ${payload.notes}`);
+    window.location.href=`mailto:info@hai.tech?subject=${encodeURIComponent('הרשמה - ראשון לציון')}&body=${mb}`;
+    btn.disabled=false;btn.textContent='שלחו בקשת הרשמה';
+  });
+}
+function showOk(f,btn){
+  document.getElementById('modal').classList.add('show');
+  btn.disabled=false;btn.textContent='שלחו בקשת הרשמה';
+  f.reset();sc.clear();se.clear();
+  document.querySelectorAll('.rl-course,.rl-extra').forEach(c=>c.classList.remove('sel'));
+  us();ue();
+}
+
+(function countdown(){
+  const tgt=new Date('2026-12-31T23:59:59+02:00'),now=new Date(),d=tgt-now;
+  if(d<=0){document.getElementById('cd').innerHTML='<span style="font-weight:800">ההטבה הסתיימה</span>';return}
+  document.getElementById('cdd').textContent=Math.floor(d/864e5);
+  document.getElementById('cdh').textContent=Math.floor(d%864e5/36e5);
+  document.getElementById('cdm').textContent=Math.floor(d%36e5/6e4);
+  setTimeout(countdown,6e4);
+})();
+</script>
+</body>
+</html>
