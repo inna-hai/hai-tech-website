@@ -79,6 +79,32 @@ a{color:inherit}
 .rl-section-title h2{margin:0;color:var(--rl-blue2);font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.08;letter-spacing:-.03em}
 .rl-section-title p{margin:0;color:var(--rl-muted);font-weight:700;max-width:600px}
 
+/* EVENTS BANNER */
+.rl-events{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rl-event{
+  border-radius:26px;padding:36px 30px;position:relative;overflow:hidden;text-align:center;
+  box-shadow:var(--rl-shadow);
+}
+.rl-event-ai{background:linear-gradient(135deg,#1a237e 0%,#283593 40%,#1565c0 100%);color:#fff}
+.rl-event-safe{background:linear-gradient(135deg,#1b5e20 0%,#2e7d32 40%,#43a047 100%);color:#fff}
+.rl-event-badge{
+  display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);
+  padding:5px 16px;border-radius:999px;font-size:.88rem;font-weight:800;margin-bottom:12px;
+}
+.rl-event-icon{font-size:3rem;margin-bottom:8px}
+.rl-event h2{margin:0 0 10px;font-size:1.6rem;font-weight:900;color:#fff}
+.rl-event p{margin:0 0 16px;opacity:.9;font-size:.95rem;font-weight:600;line-height:1.5}
+.rl-event-items{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.rl-event-items span{font-size:.9rem;font-weight:700;opacity:.95}
+.rl-event-btn{
+  display:inline-block;background:#25D366;color:#fff;padding:13px 30px;
+  border-radius:14px;font-family:'Heebo',sans-serif;font-size:1.05rem;font-weight:800;
+  text-decoration:none;transition:all .2s;box-shadow:0 6px 20px rgba(0,0,0,.2);
+}
+.rl-event-btn:hover{background:#1ebe57;transform:translateY(-2px)}
+.rl-event-btn-safe{background:#25D366}
+@media(max-width:860px){.rl-events{grid-template-columns:1fr}}
+
 /* COURSE CARDS */
 .rl-courses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .rl-course{
@@ -264,6 +290,36 @@ a{color:inherit}
   <a href="https://hai.tech/catalog_digital_courses_grades_3_6_with_images" class="rl-catalog-link">📖 צפו בקטלוג המלא</a>
 </div>
 
+<!-- EVENTS BANNER -->
+<div class="rl-section" id="events">
+  <div class="rl-events">
+    <div class="rl-event rl-event-ai">
+      <div class="rl-event-badge">ינואר 2027</div>
+      <div class="rl-event-icon">🧠</div>
+      <h2>חודש הבינה המלאכותית</h2>
+      <p>ימי שיא לפי שכבות, סדנאות AI למורים, סדנאות הורים ותלמידים — הכל מוכן עבורכם</p>
+      <div class="rl-event-items">
+        <span>🎯 ימי שיא לפי שכבות</span>
+        <span>👩‍🏫 סדנת AI אפקטיבית למורים</span>
+        <span>👨‍👩‍👧‍👦 סדנאות הורים ותלמידים</span>
+      </div>
+      <a class="rl-event-btn" href="https://wa.me/972533027763" target="_blank">💬 לפרטים והרשמה בוואטסאפ</a>
+    </div>
+    <div class="rl-event rl-event-safe">
+      <div class="rl-event-badge">פברואר 2027</div>
+      <div class="rl-event-icon">🛡️</div>
+      <h2>שבוע הגלישה הבטוחה</h2>
+      <p>חדרי בריחה דיגיטליים, הרצאות מונחות וסדנאות הורים — מודעות וכלים מעשיים</p>
+      <div class="rl-event-items">
+        <span>🔐 חדרי בריחה — גלישה בטוחה</span>
+        <span>🎤 הרצאות מונחות לתלמידים</span>
+        <span>🛡️ סדנאות הורים — כלים מעשיים</span>
+      </div>
+      <a class="rl-event-btn rl-event-btn-safe" href="https://wa.me/972533027763" target="_blank">💬 לפרטים והרשמה בוואטסאפ</a>
+    </div>
+  </div>
+</div>
+
 <!-- COURSES -->
 <div class="rl-section" id="courses">
   <div class="rl-section-title">
@@ -280,7 +336,7 @@ a{color:inherit}
         <div class="grades">כיתות ג׳</div>
         <p>אנימציות, משחקונים, אלגוריתמים וחשיבה לוגית בסביבה צבעונית.</p>
         <div class="rl-course-actions">
-          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20Scratch%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <a class="rl-wa-btn" href="https://wa.me/972533027763" target="_blank" onclick="event.stopPropagation()">💬 וואטסאפ</a>
           <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
         </div>
       </div>
@@ -292,7 +348,7 @@ a{color:inherit}
         <div class="grades">כיתות ג׳–ד׳</div>
         <p>בניית עולמות, תכנות עם בלוקים, עבודת צוות ופרויקטים יצירתיים.</p>
         <div class="rl-course-actions">
-          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20Minecraft%20Education%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <a class="rl-wa-btn" href="https://wa.me/972533027763" target="_blank" onclick="event.stopPropagation()">💬 וואטסאפ</a>
           <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
         </div>
       </div>
@@ -304,7 +360,7 @@ a{color:inherit}
         <div class="grades">כיתות ד׳–ו׳</div>
         <p>עיצוב ופיתוח משחקים תלת-ממדיים ב-Roblox Studio וסקריפטינג.</p>
         <div class="rl-course-actions">
-          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20Roblox%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <a class="rl-wa-btn" href="https://wa.me/972533027763" target="_blank" onclick="event.stopPropagation()">💬 וואטסאפ</a>
           <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
         </div>
       </div>
@@ -316,7 +372,7 @@ a{color:inherit}
         <div class="grades">כיתות ד׳–ו׳</div>
         <p>עיצוב ב-Tinkercad, מודלים תלת-ממדיים והדפסת יצירות אמיתיות.</p>
         <div class="rl-course-actions">
-          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%94%D7%93%D7%A4%D7%A1%D7%AA%20%D7%AA%D7%9C%D7%AA-%D7%9E%D7%99%D7%9E%D7%93%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <a class="rl-wa-btn" href="https://wa.me/972533027763" target="_blank" onclick="event.stopPropagation()">💬 וואטסאפ</a>
           <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
         </div>
       </div>
@@ -328,7 +384,7 @@ a{color:inherit}
         <div class="grades">כיתות ה׳–ו׳</div>
         <p>אבטחת מידע, כלי AI, חשיבה ביקורתית ואתגרי סייבר מעשיים.</p>
         <div class="rl-course-actions">
-          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%A1%D7%99%D7%99%D7%91%D7%A8%20%D7%95%D7%91%D7%99%D7%A0%D7%94%20%D7%9E%D7%9C%D7%90%D7%9B%D7%95%D7%AA%D7%99%D7%AA%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <a class="rl-wa-btn" href="https://wa.me/972533027763" target="_blank" onclick="event.stopPropagation()">💬 וואטסאפ</a>
           <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
         </div>
       </div>
@@ -340,7 +396,7 @@ a{color:inherit}
         <div class="grades">כיתות ה׳–ו׳</div>
         <p>HTML, CSS ו-JavaScript — מרעיון ועד אתר אמיתי באינטרנט.</p>
         <div class="rl-course-actions">
-          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20WebCode%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <a class="rl-wa-btn" href="https://wa.me/972533027763" target="_blank" onclick="event.stopPropagation()">💬 וואטסאפ</a>
           <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
         </div>
       </div>
@@ -352,7 +408,7 @@ a{color:inherit}
         <div class="grades">כיתות ד׳–ו׳</div>
         <p>שילוב בינה מלאכותית ביצירת משחקים, שלבים ודמויות חכמות.</p>
         <div class="rl-course-actions">
-          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%A4%D7%99%D7%AA%D7%95%D7%97%20%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D%20%D7%A2%D7%9D%20AI%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <a class="rl-wa-btn" href="https://wa.me/972533027763" target="_blank" onclick="event.stopPropagation()">💬 וואטסאפ</a>
           <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
         </div>
       </div>
@@ -364,7 +420,7 @@ a{color:inherit}
         <div class="grades">כיתות ד׳–ו׳</div>
         <p>תכנות דרונים Tello EDU, משימות טיסה, חיישנים ואתגרים הנדסיים.</p>
         <div class="rl-course-actions">
-          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%A8%D7%95%D7%91%D7%95%D7%98%D7%99%D7%A7%D7%94%20%D7%95%D7%93%D7%A8%D7%95%D7%A0%D7%99%D7%9D%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <a class="rl-wa-btn" href="https://wa.me/972533027763" target="_blank" onclick="event.stopPropagation()">💬 וואטסאפ</a>
           <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
         </div>
       </div>
@@ -376,7 +432,7 @@ a{color:inherit}
         <div class="grades">כיתות ג׳</div>
         <p>חשיבה אלגוריתמית, פתרון בעיות, משחקי היגיון ומבוא לתכנות.</p>
         <div class="rl-course-actions">
-          <a class="rl-wa-btn" href="https://wa.me/972533027763?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%90%D7%9C%D7%92%D7%95%D7%A8%D7%99%D7%AA%D7%9E%D7%99%D7%A7%D7%94%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F" onclick="event.stopPropagation()">💬 וואטסאפ</a>
+          <a class="rl-wa-btn" href="https://wa.me/972533027763" target="_blank" onclick="event.stopPropagation()">💬 וואטסאפ</a>
           <button class="rl-sel-btn" onclick="tc(this.closest('.rl-course'))">✓ בחירה</button>
         </div>
       </div>
@@ -529,7 +585,7 @@ a{color:inherit}
   <h3>רוצים לשמוע עוד? דברו איתנו</h3>
   <p style="opacity:.9;font-weight:600">מנהלים יקרים, אנחנו כאן בשבילכם — לכל שאלה, התאמה או פגישת היכרות</p>
   <div class="rl-contact-items">
-    <a href="tel:0545663159">📞 אני חזן — 054-566-3159</a>
+    <a href="tel:0545663159">📞 054-566-3159</a>
     <a href="mailto:info@hai.tech">📧 info@hai.tech</a>
     <a href="https://wa.me/972533027763">💬 וואטסאפ — 053-302-7763</a>
   </div>
