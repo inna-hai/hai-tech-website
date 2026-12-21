@@ -149,9 +149,67 @@ h2{font-size:22px;color:#2a1a6e;font-weight:800;margin:30px 0 14px;padding-botto
   </div>
 </div>
 
-<div class="cta" style="text-align:center;margin:34px 0 10px">
-  <a href="https://proposals.orma-ai.com/sign/2BkKuAbds1qBDxesLOyYOg" style="display:inline-block;background:linear-gradient(135deg,#6c3bd1,#12b3c7);color:#fff;text-decoration:none;padding:16px 36px;border-radius:30px;font-weight:700;font-size:19px;box-shadow:0 6px 20px rgba(108,59,209,.35)">✍️ חתימה דיגיטלית לאישור ההזמנה</a>
+<h2>✍️ אישור וחתימה על ההזמנה</h2>
+<div class="section">
+<div class="signbox" id="signbox">
+  <p>לאחר קריאת הפירוט, יש למלא את הפרטים ולחתום בתיבה (עם האצבע בנייד או עם העכבר במחשב).</p>
+  <form id="f">
+    <label for="name">שם החותם/ת</label>
+    <input type="text" id="name" required autocomplete="name">
+    <label for="idnum">ע.ר. / ע.מ.</label>
+    <input type="text" id="idnum" required inputmode="numeric">
+    <label>חתימה</label>
+    <canvas id="pad"></canvas>
+    <div class="row"><button type="button" class="ghost" id="clear">ניקוי חתימה</button></div>
+    <label class="chk"><input type="checkbox" id="agree" required> קראתי את הפירוט ואני מאשר/ת את תנאיו בשם הארגון</label>
+    <button type="submit" class="primary" id="submit">חתימה ואישור ההזמנה</button>
+    <div class="err" id="err"></div>
+  </form>
 </div>
+</div>
+<style>
+  :root { --accent: #6c3bd1; --navy: #2a1a6e; }
+  .signbox { border: 2px solid var(--accent); border-radius: 6px; padding: 20px; margin-top: 8px; background: #fffaf5; }
+  .signbox h2 { margin-top: 0; }
+  .signbox label { display: block; font-weight: 700; margin: 10px 0 4px; color: var(--navy); }
+  .signbox input[type=text] { width: 100%; max-width: 420px; padding: 8px 10px; font: inherit; font-size: 16px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+  .signbox canvas { border: 1px dashed #94a3b8; border-radius: 6px; background: #fff; touch-action: none; width: 100%; max-width: 520px; height: 180px; display: block; }
+  .signbox .row { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+  .signbox button { font: inherit; padding: 8px 18px; border-radius: 6px; border: 0; cursor: pointer; }
+  .signbox .primary { background: var(--navy); color: #fff; font-size: 17px; font-weight: 700; margin-top: 14px; }
+  .signbox .ghost { background: #e2e8f0; color: #334155; }
+  .signbox .err { color: #b91c1c; margin-top: 8px; display: none; }
+  .signbox .chk { display: flex; gap: 6px; align-items: flex-start; margin-top: 10px; font-weight: 400; }
+</style>
+<script>
+(function(){
+  const SIGN_URL = 'https://proposals.orma-ai.com/sign/2BkKuAbds1qBDxesLOyYOg';
+  const c=document.getElementById('pad'), ctx=c.getContext('2d'); let drawing=false, dirty=false;
+  function size(){ const r=c.getBoundingClientRect(), d=window.devicePixelRatio||1; const img=dirty?c.toDataURL():null;
+    c.width=r.width*d; c.height=r.height*d; ctx.setTransform(d,0,0,d,0,0); ctx.lineWidth=2.4; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#14213d';
+    if(img){const i=new Image(); i.onload=()=>ctx.drawImage(i,0,0,r.width,r.height); i.src=img;} }
+  size(); window.addEventListener('resize', size);
+  function pos(e){ const r=c.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; }
+  c.addEventListener('pointerdown', e=>{ drawing=true; c.setPointerCapture(e.pointerId); const [x,y]=pos(e); ctx.beginPath(); ctx.moveTo(x,y); });
+  c.addEventListener('pointermove', e=>{ if(!drawing) return; const [x,y]=pos(e); ctx.lineTo(x,y); ctx.stroke(); dirty=true; });
+  ['pointerup','pointercancel','pointerleave'].forEach(t=>c.addEventListener(t, ()=>drawing=false));
+  document.getElementById('clear').onclick=()=>{ ctx.clearRect(0,0,c.width,c.height); dirty=false; };
+  const err=document.getElementById('err');
+  document.getElementById('f').addEventListener('submit', async e=>{
+    e.preventDefault(); err.style.display='none';
+    if(!dirty){ err.textContent='יש לחתום בתיבת החתימה'; err.style.display='block'; return; }
+    const b=document.getElementById('submit'); b.disabled=true; b.textContent='שולח...';
+    try{
+      const res=await fetch(SIGN_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+        name: document.getElementById('name').value.trim(), idnum: document.getElementById('idnum').value.trim(),
+        geo: false, agree: document.getElementById('agree').checked, signature: c.toDataURL('image/png')})});
+      const j=await res.json(); if(!res.ok) throw new Error(j.error||'שגיאה');
+      document.getElementById('signbox').innerHTML='<h2>תודה! ההזמנה אושרה ונחתמה ✅</h2><p>עותק חתום נשלח לעמי, והוא ייצור איתכם קשר לתיאום ההמשך.</p>';
+      window.scrollTo(0, document.body.scrollHeight);
+    }catch(x){ err.textContent=x.message; err.style.display='block'; b.disabled=false; b.textContent='חתימה ואישור ההזמנה'; }
+  });
+})();
+</script>
 
 <div class="foot">דרך ההייטק · ח.פ. 516045564 · עמי מידר 052-874-6137 · <a href="https://hai.tech">hai.tech</a></div>
 </div>
